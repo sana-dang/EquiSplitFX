@@ -1,0 +1,55 @@
+═══════════════════════════════════════════════════
+  EquiSplitFX — How to Run (JavaFX Frontend Only)
+═══════════════════════════════════════════════════
+
+This is a MAVEN project. Maven downloads JavaFX and
+MySQL automatically. You do NOT need to install JavaFX
+or add any jars manually. That is why the old project
+had 285 errors — this one won't.
+
+─────────────────────────────────────
+ STEP 1 — Open in IntelliJ
+─────────────────────────────────────
+1. Open IntelliJ IDEA
+2. File → Open
+3. Select the "EquiSplitFX" folder
+4. Click OK / Trust Project
+5. A bar appears: "Maven build scripts found" → click LOAD
+6. Wait ~2 minutes for Maven to download everything
+   (watch the bottom progress bar)
+
+─────────────────────────────────────
+ STEP 2 — Run the app
+─────────────────────────────────────
+Option A (easiest):
+  1. Open src/main/java/com/equisplit/MainApp.java
+  2. Click the green ▶ next to public static void main
+  3. If it asks for Run Configuration, pick "MainApp"
+
+Option B (if Option A shows errors):
+  1. Open the Maven panel (right side of IntelliJ, "m" icon)
+  2. Expand: EquiSplitFX → Plugins → javafx
+  3. Double-click: javafx:run
+
+─────────────────────────────────────
+ STEP 3 — Make sure backend is running
+─────────────────────────────────────
+The Spring Boot backend (equisplit-backend project) must
+be running in its own IntelliJ window for ML prediction.
+JDBC (add/delete/view) works even without the backend.
+
+─────────────────────────────────────
+ TROUBLESHOOTING
+─────────────────────────────────────
+"Cannot connect to MySQL"
+  → Make sure MySQL service is running on your PC.
+  → Check Services (Windows) and start MySQL80.
+
+"Backend 🔴 Offline"
+  → Start equisplit-backend in another IntelliJ window.
+  → JDBC features still work without it.
+
+Maven not found in IntelliJ?
+  → File → Settings → Build Tools → Maven
+  → Make sure "Maven home" points to a Maven installation.
+  → IntelliJ bundles Maven — set it to "Bundled (Maven 3)"
